@@ -4,7 +4,7 @@ from selenium import webdriver;
 from selenium.webdriver.common.by import By;
 from selenium.webdriver.support.ui import WebDriverWait;
 from selenium.webdriver.support import expected_conditions as EC
-import os
+# import os
 
 
 @given("que estoy en una pagina de cuentas")
@@ -16,7 +16,7 @@ def step_impl(context):
 
 @when("ingreso un nombre valido")
 def step_impl(context):
-    context.driver.find_element(By.ID,"reg_username").send_keys("Test Prueba")
+    context.driver.find_element(By.ID,"reg_username").send_keys("Test Test")
 
 @when("ingreso un correo electronico unico")
 def step_impl(context):
@@ -34,19 +34,11 @@ def step_impl(context):
 
 @then("deberia cargar la pagina de perfil")
 def step_impl(context):
-    wait = WebDriverWait(context.driver, 20)
-
-    # 1. Esperar a que la URL sea la de cuenta
+    wait = WebDriverWait(context.driver, 10)
     wait.until(EC.url_to_be("https://askomdch.com/account/"))
-
-    # 2. Esperar a que aparezca el enlace Dashboard
     dashboard = wait.until(
-        EC.visibility_of_element_located((By.LINK_TEXT, "Dashboard"))
-    )
-
-    # 3. Validar que esté visible
+        EC.visibility_of_element_located((By.LINK_TEXT, "Dashboard")))
     assert dashboard.is_displayed(), "El registro no fue exitoso: no se encontró Dashboard"
-
     context.driver.quit()
 
 
